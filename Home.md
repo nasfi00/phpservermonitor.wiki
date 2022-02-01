@@ -17,9 +17,13 @@ $ sudo apt-get update
 $ sudo apt-get install -y apache2 mariadb-server php5.6 php5.6-curl php5.6-mysql php5..6-cli php5.6-xml wget
 ______________________________________
 $ mysql -u root -p
+
 create database phpmonitordb;
+
 grant all on phpmonitordb.* to 'phpmonitoruser'@'localhost' identified by 'phpmonitorpassword';
+
 flush privileges;
+
 exit
 ______________________________________
 $ cd /var/www/html
