@@ -23,12 +23,18 @@ flush privileges;
 exit
 ______________________________________
 $ cd /var/www/html
+
 $ sudo wget https://downloads.sourceforge.net/project/phpservermon/phpservermon/phpservermon-3.2.0.tar.gz
+
 $ sudo tar -zxvf phpservermon-3.2.0.tar.gz
+
 $ sudo  mv phpservermon-3.2.0 phpservermon
+
 $ sudo vi /etc/php/5.6/apache2/php.ini
 date.timezone = America/New_York
+
 $ sudo vi /var/www/html/phpservermon/config.php
+
 <?php
 define('PSM_DB_PREFIX', 'monitor_');
 define('PSM_DB_USER', 'phpmonitoruser');
@@ -37,5 +43,7 @@ define('PSM_DB_NAME', 'phpmonitordb');
 define('PSM_DB_HOST', 'localhost');
 define('PSM_DB_PORT', '3306');
 define('PSM_DEBUG', true);
+
 $ sudo chown -R www-data:www-data /var/www/html/phpservermon
+
 $ sudo systemctl restart apache2
